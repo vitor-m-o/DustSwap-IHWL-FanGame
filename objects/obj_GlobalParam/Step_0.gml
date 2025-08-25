@@ -1,0 +1,28 @@
+if (keyboard_check_pressed(vk_f4) ) 
+{
+	if (inverter)
+	{
+		window_set_fullscreen(true);
+		inverter = false;
+	}
+	else
+	{
+		window_set_fullscreen(false);
+		inverter = true;
+	}
+}
+
+if ( (keyboard_check_pressed( vk_subtract ) or keyboard_check_pressed( ord( "-") ) ) and global.Volume > 0)
+{
+	audio_play_sound(snd_FightSelect, 1, false);
+	global.Volume -= 0.1;
+	volume_animation = true;
+}
+else if ( (keyboard_check_pressed( vk_add ) or keyboard_check_pressed( ord( "+") ) ) and global.Volume < 1)
+{
+	audio_play_sound(snd_FightSelect, 1, false);
+	global.Volume += 0.1;
+	volume_animation = true;
+}
+
+audio_set_master_gain(0, global.Volume);

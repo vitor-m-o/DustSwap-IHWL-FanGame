@@ -1,0 +1,373 @@
+draw_set_font(fnt_Fight);
+
+draw_text(30, 385, "CHARA");
+draw_text(150, 385, "LV");
+draw_text(180, 385, global.PlayerLV);
+draw_text(250, 385, "HP");
+
+draw_set_color(c_red);
+draw_rectangle(280, 391, 380, 408, false);
+draw_set_color(c_green);
+draw_rectangle(280, 391, 280 + lerp(0, 100, global.PlayerHP / global.PlayerMaxHP), 408, false);
+draw_set_color(c_white);
+
+draw_text(400, 385, global.PlayerHP);
+draw_text(425, 385, "/");
+draw_text(440, 385, global.PlayerMaxHP);
+
+if (player_turn)
+{
+	if (select)
+	{
+		draw_text(obj_BulletBoard.border_l + 12, obj_BulletBoard.border_u + 10, "* What is he doing here?");
+		if (c == 1) 
+		{
+			i1 = 1; 
+			obj_Soul.x = 52; 
+			obj_Soul.y = 445; 
+		}
+		else i1 = 0; // FIGHT
+		draw_sprite(spr_FightBut, i1, 35, 420);
+
+		if (c == 2) 
+		{
+			i2 = 1; 
+			obj_Soul.x = 215; 
+			obj_Soul.y = 445; 
+		}
+		else i2 = 0; //ACT
+		draw_sprite(spr_ActBut, i2, 195, 420);
+
+		if (c == 3) 
+		{
+			i3 = 1; 
+			obj_Soul.x = 375; 
+			obj_Soul.y = 445; 
+		}
+		else i3 = 0; //ITEM
+		draw_sprite(spr_ItemBut, i3, 355, 420);
+	
+		if (c == 4) 
+		{
+			i4 = 1; 
+			obj_Soul.x = 535; 
+			obj_Soul.y = 445; 
+		}
+		else i4 = 0; //MERCY
+		draw_sprite(spr_MercyBut, i4, 515, 420);
+	}
+	else if (fight)
+	{	
+		draw_sprite(spr_FightBut, 1, 35, 420);
+		draw_sprite(spr_ActBut, 0, 195, 420);
+		draw_sprite(spr_ItemBut, 0, 355, 420);
+		draw_sprite(spr_MercyBut, 0, 515, 420);
+		
+		if (!attack)
+		{
+			draw_text(obj_BulletBoard.border_l + 52, obj_BulletBoard.border_u + 10, "* Just Papyrus - ");
+			obj_Soul.x = obj_BulletBoard.border_l + 32;
+			obj_Soul.y = obj_BulletBoard.border_u + 25;
+			last_time = current_time + 1400;
+		}
+		else
+		{
+			obj_Soul.x = - 1000;
+			obj_Soul.y = - 1000;
+			draw_sprite_ext(spr_BulletFight, 0, 170, 285, 1, 1, 0, c_white, 1);
+			// set transparency
+			draw_set_alpha(c3);
+			draw_set_color(c_black);
+			draw_rectangle(x1 - 2, y1 - 2, x2 + 4, y2 + 4, false);
+			draw_set_color(c_white);
+			draw_rectangle(x1, y1, x2 + 2, y2 + 2, false);
+		
+			// set transparency
+			draw_set_alpha(1);
+		
+			if (current_time < last_time - 1200 and !hit)
+			{
+				c3 = c3 + 0.1;
+			}
+		
+			if (current_time > last_time - 200 and !hit)
+			{
+				c3 = c3 - 0.1;
+			}
+			
+			if (hit)
+			{
+				if (reverse)
+				{		
+					draw_set_alpha(c3);
+					draw_set_color(c_white);
+					draw_rectangle(x1 - 2, y1 - 2, x2 + 4, y2 + 4, false);
+					draw_set_color(c_black);
+					draw_rectangle(x1, y1, x2 + 2, y2 + 2, false);
+					reverse = !reverse;
+				}
+				else
+				{
+					draw_set_alpha(c3);
+					draw_set_color(c_black);
+					draw_rectangle(x1 - 2, y1 - 2, x2 + 4, y2 + 4, false);
+					draw_set_color(c_white);
+					draw_rectangle(x1, y1, x2 + 2, y2 + 2, false);
+					reverse = !reverse;
+				}
+				
+				if (current_time > last_hit)
+				{
+					fight = false;
+					attack = false;
+					hit = false;
+					x1 = 100;
+					y1 = 280;
+					x2 = 100;
+					y2 = 370;
+					player_turn = false;
+					obj_Soul.x = obj_BulletBoard.border_r/2; 
+					obj_Soul.y = obj_BulletBoard.border_d/2;
+				}
+			}
+			else if ( current_time > last_time and !player_turn)
+			{
+				draw_set_color(c_white); 
+				draw_text(50, 290, "miss");
+			}
+			else if (current_time > last_time and !hit)
+			{
+				player_turn = false;
+				obj_Soul.x = obj_BulletBoard.current_width/2;
+				obj_Soul.y = obj_BulletBoard.current_height/2;
+				last_time = current_time + 500;
+			}
+			else
+			{
+				x1 = x1 + 5;
+				x2 = x2 + 5;
+			}
+			
+			if (!hit)
+			{
+				last_hit = current_time + 1500;
+			}
+		}
+		
+	}
+	else if (act)
+	{
+		draw_sprite(spr_FightBut, 0, 35, 420);
+		draw_sprite(spr_ActBut, 1, 195, 420);
+		draw_sprite(spr_ItemBut, 0, 355, 420);
+		draw_sprite(spr_MercyBut, 0, 515, 420);
+		
+		obj_Soul.x = x_soul;
+		obj_Soul.y = y_soul;
+		
+		if (acted == 0)
+		{
+		
+			if (ds_list_size(global.Act) > 0) {
+				if (c == 1 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // act one
+				draw_text(115, 275, "* " + global.Act[|0].name) ;
+			}
+
+			if (ds_list_size(global.Act) > 1) {
+				if (c == 2 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // act two
+				draw_text(380, 275, "* " + global.Act[|1].name);
+			}
+
+			if (ds_list_size(global.Act) > 2) {
+				if (c == 1 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // act three
+				draw_text(115, 335, "* " + global.Act[|2].name);
+			}
+	
+			if (ds_list_size(global.Act) > 3) {
+				if (c == 2 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // act four
+				draw_text(380, 335, "* " + global.Act[|3].name);
+			}
+		}
+		else
+		{
+			x_soul = -362;
+			y_soul = -352;
+			draw_set_color(c_white);
+			draw_text(obj_BulletBoard.border_l + 12, obj_BulletBoard.border_u + 10, "* " + string_copy(global.Act[|acted - 1].action1, 1, text_index));
+		}
+	}
+	else if (item)
+	{
+		draw_sprite(spr_FightBut, 0, 35, 420);
+		draw_sprite(spr_ActBut, 0, 195, 420);
+		draw_sprite(spr_ItemBut, 1, 355, 420);
+		draw_sprite(spr_MercyBut, 0, 515, 420);
+		
+		if (!ds_list_size(global.Pocket) > 0)
+		{
+			draw_text(obj_BulletBoard.border_l + 12, obj_BulletBoard.border_u + 10, "* No more items left..");
+			draw_text(obj_BulletBoard.border_l + 40, obj_BulletBoard.border_u + 85, "* Return?");
+			x_soul = obj_BulletBoard.border_l + 24; 
+			y_soul = obj_BulletBoard.border_u + 101; 
+		}
+		
+		obj_Soul.x = x_soul;
+		obj_Soul.y = y_soul;
+		
+		if (page == 1)
+		{
+			if (ds_list_size(global.Pocket) > 0) {
+				if (c == 1 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // item one
+				draw_text(115, 275, "* " + global.Pocket[|0].name) ;
+			}
+
+			if (ds_list_size(global.Pocket) > 1) {
+				if (c == 2 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // item two
+				draw_text(380, 275, "* " + global.Pocket[|1].name);
+			}
+
+			if (ds_list_size(global.Pocket) > 2) {
+				if (c == 1 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // item three
+				draw_text(115, 335, "* " + global.Pocket[|2].name);
+			}
+	
+			if (ds_list_size(global.Pocket) > 3) {
+				if (c == 2 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // item four
+				draw_text(380, 335, "* " + global.Pocket[|3].name);
+			}
+		}
+		else
+		{
+			if (ds_list_size(global.Pocket) > 4) {
+				if (c == 1 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // item five
+				draw_text(115, 275, "* " + global.Pocket[|4].name) ;
+			}
+
+			if (ds_list_size(global.Pocket) > 5) {
+				if (c == 2 and c2 == 1) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 292;
+				}
+				else draw_set_color(c_white); // item six
+				draw_text(380, 275, "* " + global.Pocket[|5].name);
+			}
+
+			if (ds_list_size(global.Pocket) > 6) {
+				if (c == 1 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 96;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // item seven
+				draw_text(115, 335, "* " + global.Pocket[|6].name);
+			}
+	
+			if (ds_list_size(global.Pocket) > 7) {
+				if (c == 2 and c2 == 2) 
+				{
+					draw_set_color(c_yellow);
+					x_soul = 362;
+					y_soul = 352;
+				}
+				else draw_set_color(c_white); // eight
+				draw_text(380, 335, "* " + global.Pocket[|7].name);
+			}
+		}
+	}
+	else if (mercy)
+	{
+		draw_sprite(spr_FightBut, 0, 35, 420);
+		draw_sprite(spr_ActBut, 0, 195, 420);
+		draw_sprite(spr_ItemBut, 0, 355, 420);
+		draw_sprite(spr_MercyBut, 1, 515, 420);
+		
+		if (c == 1)
+		{
+			obj_Soul.x = obj_BulletBoard.border_l + 24; 
+			obj_Soul.y = obj_BulletBoard.border_u + 21;
+		}
+		else
+		{
+			obj_Soul.x = obj_BulletBoard.border_l + 24; 
+			obj_Soul.y = obj_BulletBoard.border_u + 51;
+		}
+		
+		if (mercyful)
+		{
+			draw_set_color(c_yellow);
+		}
+		else draw_set_color(c_white);
+		draw_text(obj_BulletBoard.border_l + 52, obj_BulletBoard.border_u + 5, "* Spare");
+		
+		if (escapeful)
+		{
+			draw_set_color(c_yellow);
+		}
+		else draw_set_color(c_white);
+		draw_text(obj_BulletBoard.border_l + 52, obj_BulletBoard.border_u + 35, "* Run");
+	}
+}
+else
+{
+	draw_sprite(spr_FightBut, 0, 35, 420);
+	draw_sprite(spr_ActBut, 0, 195, 420);
+	draw_sprite(spr_ItemBut, 0, 355, 420);
+	draw_sprite(spr_MercyBut, 0, 515, 420);
+}
