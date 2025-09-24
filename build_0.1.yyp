@@ -48,7 +48,7 @@
     {"id":{"name":"obj_Collision","path":"objects/obj_Collision/obj_Collision.yy",},},
     {"id":{"name":"obj_DialogueBox","path":"objects/obj_DialogueBox/obj_DialogueBox.yy",},},
     {"id":{"name":"obj_EnemyAttacks","path":"objects/obj_EnemyAttacks/obj_EnemyAttacks.yy",},},
-    {"id":{"name":"obj_fallen","path":"objects/obj_fallen/obj_fallen.yy",},},
+    {"id":{"name":"obj_Fallen","path":"objects/obj_Fallen/obj_Fallen.yy",},},
     {"id":{"name":"obj_Fight","path":"objects/obj_Fight/obj_Fight.yy",},},
     {"id":{"name":"obj_FightCollision","path":"objects/obj_FightCollision/obj_FightCollision.yy",},},
     {"id":{"name":"obj_GlobalParam","path":"objects/obj_GlobalParam/obj_GlobalParam.yy",},},

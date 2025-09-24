@@ -1,0 +1,1 @@
+obj_Chara.c = 12;

@@ -20,6 +20,7 @@
     {"name":"inst_6C0FD1FE","path":"rooms/room_fallen/room_fallen.yy",},
     {"name":"inst_1D82F6BF","path":"rooms/room_fallen/room_fallen.yy",},
     {"name":"inst_5C422C9A","path":"rooms/room_fallen/room_fallen.yy",},
+    {"name":"inst_66F54F7B","path":"rooms/room_fallen/room_fallen.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -38,6 +39,7 @@
         {"$GMRInstance":"v2","%Name":"inst_6C0FD1FE","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6C0FD1FE","objectId":{"name":"obj_Collision","path":"objects/obj_Collision/obj_Collision.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":5.0625,"scaleY":0.5625,"x":339.0,"y":467.0,},
         {"$GMRInstance":"v2","%Name":"inst_1D82F6BF","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1D82F6BF","objectId":{"name":"obj_Collision","path":"objects/obj_Collision/obj_Collision.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":5.0625,"scaleY":0.5625,"x":257.0,"y":504.0,},
         {"$GMRInstance":"v2","%Name":"inst_5C422C9A","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5C422C9A","objectId":{"name":"obj_TravelCollision","path":"objects/obj_TravelCollision/obj_TravelCollision.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.5,"scaleY":1.0,"x":265.0,"y":467.0,},
+        {"$GMRInstance":"v2","%Name":"inst_66F54F7B","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_66F54F7B","objectId":{"name":"obj_Fallen","path":"objects/obj_Fallen/obj_Fallen.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":32.0,"y":64.0,},
       ],"layers":[],"name":"Instances_1","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_1","depth":100,"effectEnabled":true,"effectType":"_filter_vignette","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_1","properties":[
         {"name":"g_VignetteEdges","type":0,"value":"0",},
