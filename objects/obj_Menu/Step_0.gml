@@ -1,17 +1,11 @@
 if (!options)
-{
-	if (keyboard_check_pressed(ord ("I"))){
-	
-				room_goto(room_fallen);
-	}
-	
-	
+{	
 	if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed( ord("Z") )  )
 	{
 		if (c == 1)
 		{
 			global.tempo_inicio = current_time;
-			room_goto(room_SnowdinEncounter);
+			room_goto(room_fallen);
 		}
 		else if (c == 2)
 		{
