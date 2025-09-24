@@ -6,7 +6,7 @@ if (current_time > last_time)
 	}
 	else
 	{
-		image_angle = image_angle + 45;
+		image_angle = image_angle - 1;
 	}
-	last_time = current_time + 500;
+	last_time = current_time + 50;
 }

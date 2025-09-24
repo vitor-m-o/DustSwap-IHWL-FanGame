@@ -1,5 +1,11 @@
 if (!options)
 {
+	if (keyboard_check_pressed(ord ("I"))){
+	
+				room_goto(room_intro);
+	}
+	
+	
 	if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed( ord("Z") )  )
 	{
 		if (c == 1)

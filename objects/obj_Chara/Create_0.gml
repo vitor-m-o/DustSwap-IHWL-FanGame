@@ -1,3 +1,5 @@
+
+
 gpu_set_texfilter(false);
 
 velocity = 1;
@@ -19,7 +21,20 @@ for (var i = 0; i < 12; i += 1;)
 //window_set_fullscreen(true);
 
 // animation
-c = 0;
+if room=room_intro 
+{
+	
+	c = 12;
+	
+	
+	}
+else
+{
+	
+	c = 0;
+	
+	
+	}
 last_time = 0;
 
 control = true;
