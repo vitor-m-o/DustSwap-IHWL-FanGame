@@ -2,7 +2,7 @@ if (!options)
 {
 	if (keyboard_check_pressed(ord ("I"))){
 	
-				room_goto(room_intro);
+				room_goto(room_fallen);
 	}
 	
 	

@@ -21,7 +21,7 @@ for (var i = 0; i < 12; i += 1;)
 //window_set_fullscreen(true);
 
 // animation
-if room=room_intro 
+if room=room_fallen 
 {
 	
 	c = 12;
