@@ -150,7 +150,7 @@ if (player_turn)
 			
 			if (!hit)
 			{
-				last_hit = current_time + 1500;
+				last_hit = current_time + 500;
 			}
 		}
 		
@@ -167,8 +167,8 @@ if (player_turn)
 		
 		if (acted == 0)
 		{
-		
-			if (ds_list_size(global.Act) > 0) {
+			if (ds_list_size(global.Act) > 0) 
+			{
 				if (c == 1 and c2 == 1) 
 				{
 					draw_set_color(c_yellow);
@@ -179,7 +179,8 @@ if (player_turn)
 				draw_text(115, 275, "* " + global.Act[|0].name) ;
 			}
 
-			if (ds_list_size(global.Act) > 1) {
+			if (ds_list_size(global.Act) > 1) 
+			{
 				if (c == 2 and c2 == 1) 
 				{
 					draw_set_color(c_yellow);

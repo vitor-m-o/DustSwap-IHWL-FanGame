@@ -10,7 +10,7 @@ if (obj_Soul.control)
 }
 
 // draw background
-draw_sprite_ext(spr_FightBack, 0, 28, 0, 0.2, 0.2, 0, c_white, 0.8);
+//draw_sprite_ext(spr_FightBack, 0, 28, 0, 0.2, 0.2, 0, c_white, 0.8);
 
 // set transparency
 draw_set_alpha(1);

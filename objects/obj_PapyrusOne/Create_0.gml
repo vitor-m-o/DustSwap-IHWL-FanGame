@@ -1,11 +1,13 @@
 //move_x = -200;
-move_x = 50;
-move_y = 0;
+move_x = -20;
+move_y = -70;
 
-head_offset = [10 + move_x, 20 + move_y];
+papyrus_scale = 2;
+
+head_offset = [24 + move_x, 26 + move_y];
 body_offset = [0 + move_x, 0 + move_y];
-armL_offset = [-25 + move_x, 8 + move_y];
-armR_offset = [25 + move_x, 10 + move_y];
+armL_offset = [0 + move_x, 55 + move_y];
+armR_offset = [65 + move_x, 50 + move_y];
 detail = [10 + move_x, 22 + move_y];
 legs_offset = [0 + move_x, 60 + move_y];
 legs_offset = [0 + move_x, 60 + move_y];
@@ -50,3 +52,15 @@ global.make_fun_pap0 = {
 
 ds_list_add(global.Act, global.info_pap0);
 ds_list_add(global.Act, global.make_fun_pap0);
+
+// SISTEMA DE ATAQUE
+is_attacking = false;
+current_attack_index = 0;
+attack_timer = 0;
+// Defina a sequência de ataques.
+attack_sequence = [
+    [scr_bone_attack, 2, 200], // Passa a velocidade e a duração
+    [scr_bone_attack, 5, 500], // Passa a velocidade e a duração
+    [scr_bone_attack, 10, 500], // Passa a velocidade e a duração
+    //[scr_papyrus_blaster_attack, 20],
+];

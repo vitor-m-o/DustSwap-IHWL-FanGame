@@ -1,4 +1,5 @@
 //dev temporary test thingy
+
 if (keyboard_check_pressed(vk_escape) ) 
 {
 	audio_stop_all();
@@ -9,6 +10,8 @@ if (keyboard_check( ord("C") ) )
 {
 	global.PlayerHP -= 1;
 }
+
+//dev temporary test thingy
 
 if (global.PlayerHP <= 0)
 {
@@ -91,10 +94,12 @@ if (player_turn)
 			{
 				text_index += typing_speed;
     
-				if (text_index >= string_length(global.Act[|0].action1)) 
+				
+				if (text_index >= string_length(global.Act[|acted-1].action1)) 
 				{
-					text_index = string_length(global.Act[|0].action1);
+					text_index = string_length(global.Act[|acted-1].action1);
 					text_complete = true;
+					player_turn = false;
 				}
 				audio_sound_gain(snd_PapyrusDialogue, 1, 0);
 				audio_play_sound(snd_PapyrusDialogue, 1, false);
@@ -152,6 +157,7 @@ if (player_turn)
 				if (ds_list_size(global.Act) > 3) {
 					if (c == 2 and c2 == 2) 
 					{
+						acted = 4;
 					}
 				}
 			}
@@ -348,6 +354,7 @@ if (player_turn)
 						}
 					}
 				}
+				player_turn = false;
 			}
 		}
 		
