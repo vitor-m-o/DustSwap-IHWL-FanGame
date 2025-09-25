@@ -1,3 +1,6 @@
+// WHY WHY WHY THE FUCK ARE THESE IN HERRREERERERERDVBVXV
+
+
 c = 1;
 options = false;
 global.tempo_inicio = current_time;
@@ -43,3 +46,12 @@ ds_list_add(global.Pocket, global.candy);
 
 ds_list_add(global.Chest, global.taco);
 ds_list_add(global.Chest, global.mustard);
+//
+
+current_menu = "main";
+menu_index = 1; 
+debug = false;   
+main_menu = ["start", "options", "leave", "debug"];
+options_menu = ["volume", "-", "back"];
+debug_menu = ["room select", "back"];
+room_select_menu = ["room_FlowerBed", "room_SnowdinEncounter", "room_Tem", "Back"];
