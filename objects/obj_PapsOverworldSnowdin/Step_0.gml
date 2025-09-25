@@ -1,1 +1,1 @@
-y = obj_Chara.y - 25
+y = obj_Chara.y - 12

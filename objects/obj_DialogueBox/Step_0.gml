@@ -1,4 +1,4 @@
-//	Hate. Let me tell you how much I've come to hate you since I began to live.
+//Hate. Let me tell you how much I've come to hate you since I began to live.
 //There are 387.44 million miles of printed circuits and wafer thin layers that fill my complex. 
 //If the word hate was engraved on each natrum of those hundreds of millions of miles, 
 //it would not equal 11 billionth of the hate I feel for humans at this micro instant for you. Hate hate.
@@ -39,7 +39,16 @@ if (obj_SnowdinEncounter.dialogue)
 		            current_line += 1; 
 		        }
 			}
-	
+
+			if (keyboard_check_pressed( ord("X") ) ) 
+			{
+					typing_speed = 100;
+			}
+			else
+			{
+				if(keyboard_check_released( ord("X") ) ) {
+				typing_speed = 0.5;
+			}	}
 	
 			if (current_line == 3) {
 				if (c_l_t == 0)
@@ -73,8 +82,8 @@ if(room=room_Tem) and (obj_Chara.wenis){
 			        text_index = string_length(dialogue[current_line]);
 			        text_complete = true;
 			    }
-				audio_sound_gain(snd_tem5, 1.8, 0);
-				audio_play_sound(snd_tem5, 1, false);
+				audio_sound_gain(snd_tem5, 1.3, 0);
+				audio_play_sound(snd_tem5, 1, false,);
 			}
 
 			if (text_complete && keyboard_check_pressed( ord("Z") ) ) 
