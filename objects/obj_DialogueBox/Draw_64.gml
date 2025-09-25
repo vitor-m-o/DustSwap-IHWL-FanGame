@@ -7,10 +7,11 @@ if (instance_exists(obj_SnowdinEncounter)) {
             if (current_line != 3) {
                 if (current_time > last_time) {
 
-                    draw_set_color(c_white);
-                    draw_rectangle(obj_Camera.x - 224, obj_Camera.y + 10, obj_Camera.x + 224, obj_Camera.y + 146, false);
-                    draw_set_color(c_black);
-                    draw_rectangle(obj_Camera.x - 222, obj_Camera.y + 12, obj_Camera.x + 222, obj_Camera.y + 144, false);
+
+		            draw_set_color(c_white);
+		            draw_rectangle(obj_Camera.x - 224, obj_Camera.y + 10, obj_Camera.x + 224, obj_Camera.y + 146, false);
+		            draw_set_color(c_black);
+		            draw_rectangle(obj_Camera.x - 222, obj_Camera.y + 12, obj_Camera.x + 222, obj_Camera.y + 144, false);
 
                     var spr_scale = 1.5; 
                     if (current_line == 0) draw_sprite_ext(spr_PapyrusDialogue, 8, obj_Camera.x - 200, obj_Camera.y + 30, spr_scale, spr_scale, 0, c_white, 1);
@@ -32,9 +33,9 @@ if (instance_exists(obj_SnowdinEncounter)) {
                     }
 
 
-                    draw_set_color(c_white);
-                    draw_text(obj_Camera.x - 150, obj_Camera.y + 50, string_copy(dialogue[current_line], 1, text_index));
-                }
+            draw_set_color(c_white);
+            draw_text(obj_Camera.x -100 , obj_Camera.y + 50, string_copy(dialogue[current_line], 1, text_index));
+                  }
             }
         }
     }
@@ -57,7 +58,7 @@ if (obj_Chara.wenis) {
             if (current_line == 1 || current_line == 2 || current_line == 3|| current_line == 4) {
                 if (!text_complete && current_time > last_animation) {
                     if (c == 0 || c == 2) c += 1; else c -= 1;
-                    last_animation = current_time + 500;
+                    last_animation = current_time + 100;
                 }
                 draw_sprite_ext(spr_TemmieDialog, c, obj_Camera.x - 200, obj_Camera.y + 30, spr_scale, spr_scale, 0, c_white, 1);
             }

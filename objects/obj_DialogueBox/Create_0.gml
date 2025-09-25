@@ -25,3 +25,4 @@ last_animation = 0;
 c = 0;
 last_time = 0;
 c_l_t = 0;   
+sound_music=0.4
