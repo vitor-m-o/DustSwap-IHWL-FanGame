@@ -60,7 +60,7 @@ if (obj_Chara.wenis) {
             if (current_line == 1 || current_line == 2 || current_line == 3|| current_line == 4) {
                 if (!text_complete && current_time > last_animation) {
                     if (c == 0 || c == 2) c += 1; else c -= 1;
-                    last_animation = current_time + 100;
+                    last_animation = current_time + 50;
                 }
                 draw_sprite_ext(spr_TemmieDialog, c, 120, 410, spr_scale, spr_scale, 0, c_white, 1);
             }

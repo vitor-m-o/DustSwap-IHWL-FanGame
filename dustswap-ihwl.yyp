@@ -29,6 +29,10 @@
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"8bitoperator_jve.ttf","CopyToMask":-1,"filePath":"datafiles","name":"8bitoperator_jve.ttf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Determination Mono.ttf","CopyToMask":-1,"filePath":"datafiles","name":"Determination Mono.ttf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Determination Sans.ttf","CopyToMask":-1,"filePath":"datafiles","name":"Determination Sans.ttf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"determination-mono.otf","CopyToMask":-1,"filePath":"datafiles","name":"determination-mono.otf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"determination-mono.ttf","CopyToMask":-1,"filePath":"datafiles","name":"determination-mono.ttf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
   "LibraryEmitters":[],
