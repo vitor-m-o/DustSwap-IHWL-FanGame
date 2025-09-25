@@ -88,7 +88,17 @@ if(room=room_Tem) and (obj_Chara.wenis){
 		            current_line += 1; 
 		        }
 			}
-	
+			
+			// PUT IN PAPYRUS DIALOG
+			if (keyboard_check_pressed( ord("X") ) ) 
+			{
+					typing_speed = 100;
+			}
+			else
+			{
+				if(keyboard_check_released( ord("X") ) ) {
+				typing_speed = 0.5;
+			}	}
 	
 			if (current_line == 4) {
 				if (c_l_t == 0)
