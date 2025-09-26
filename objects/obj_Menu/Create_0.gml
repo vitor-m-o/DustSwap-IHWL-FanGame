@@ -1,10 +1,9 @@
 // WHY WHY WHY THE FUCK ARE THESE IN HERRREERERERERDVBVXV
 
-
+audio_play_sound(snd_FightSelect, 1, false);
 c = 1;
 options = false;
 global.tempo_inicio = current_time;
-global.Volume = 0;
 
 global.Pocket = ds_list_create();
 global.Chest  = ds_list_create();
