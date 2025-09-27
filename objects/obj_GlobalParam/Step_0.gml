@@ -26,3 +26,8 @@ else if ( (keyboard_check_pressed( vk_add ) or keyboard_check_pressed( ord( "+")
 }
 
 audio_set_master_gain(0, global.Volume);
+
+if !room=room_Menu{
+if (fade_alpha > 0) {
+    fade_alpha -= 0.02;
+}}
