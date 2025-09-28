@@ -1,6 +1,6 @@
 {
   "$GMSound":"",
-  "%Name":"snd_tem5",
+  "%Name":"snd_TemVoice",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,7 +10,7 @@
   "compression":0,
   "conversionMode":0,
   "duration":0.043537416,
-  "name":"snd_tem5",
+  "name":"snd_TemVoice",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -19,7 +19,7 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_tem5.wav",
+  "soundFile":"snd_TemVoice.wav",
   "type":0,
   "volume":1.0,
 }

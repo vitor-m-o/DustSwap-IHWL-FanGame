@@ -14,7 +14,7 @@ if (control)
 {
 	if (keyboard_check(vk_left))
 	{
-		if (!place_meeting(x - velocity, y, obj_Collision))
+		if (!instance_place(x - 1, y, obj_Collision))
 		{
 			x = x - velocity;
 			if (current_time > last_time)
