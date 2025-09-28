@@ -23,3 +23,4 @@ c = 0;
 last_time = 0;
 
 control = true;
+wenis= false;

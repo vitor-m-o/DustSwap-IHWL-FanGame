@@ -6,32 +6,6 @@ if (keyboard_check_pressed(vk_enter))
 
 if (collision_rectangle(obj_Chara.x, obj_Chara.y, x+32, y+32, obj_FightCollision, false, true)) {
 	dialogue = true;
-	
-	if (current_time > last_time_dialogue and PapyrusIndexSnowdin > 1)
-	{
-		if (!obj_DialogueBox.ended_dialogue)
-		{
-		    obj_DialogueBox.dialogue = true;
-		    obj_DialogueBox.dialogue_text = 
-			[
-				"* ...",
-				"* Expecting me?",
-				"* I don't think so."
-			];
-			obj_DialogueBox.typing_speed = 0.8;
-			obj_DialogueBox.sprite_dialogue = asset_get_index(spr_PapyrusDialogue);
-			obj_DialogueBox.sound_dialogue = asset_get_index(snd_PapyrusDialogue);
-		}
-		else
-		{
-			audio_pause_all();
-			room_goto(room_Fight);
-		}
-	}
-	else
-	{
-		last_time_dialogue = current_time + 10;
-	}
 }
 
 if (dialogue)
@@ -75,6 +49,44 @@ else
 	last_time = current_time + 500;
 }
 
+
+if (collision_rectangle(obj_Chara.x, obj_Chara.y + 20, obj_Chara.x + 15, obj_Chara.y + 50, obj_SaveStar, false, true) and keyboard_check_pressed( ord("Z") ) and !save_animation )
+{
+    if (save && c_save == 1)
+	{
+		audio_play_sound(snd_Saved, 1, false);
+		save_animation = true;
+	}
+	else if (save && c_save == 2)
+	{
+		obj_Chara.control = true; 
+		save = false;
+		c_save = 1;
+	}
+	else if (!save)
+	{
+		audio_play_sound(snd_FightSelect, 1, false);
+		save = true;
+		obj_Chara.control = false; 
+	} 
+}
+
+if (save and !save_animation )
+{
+	if ( keyboard_check_pressed( vk_left ) or keyboard_check_pressed( vk_right ) )
+	{
+		if (c_save == 1)
+		{
+			audio_play_sound(snd_FightSelect, 1, false);
+			c_save = 2;
+		}
+		else
+		{
+			audio_play_sound(snd_FightSelect, 1, false);
+			c_save = 1;
+		}
+	}
+}
 
 if (chest)
 {
