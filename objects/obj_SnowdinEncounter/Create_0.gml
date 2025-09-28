@@ -2,6 +2,7 @@ dialogue = false;
 last_time = current_time;
 last_time_three = current_time;
 last_time_four = current_time;
+last_time_dialogue = 0;
 
 save = false;
 chest = false;
