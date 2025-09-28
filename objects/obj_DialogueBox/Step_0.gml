@@ -23,8 +23,7 @@ if (dialogue) {
 		    current_line += 1; 
 		}
 	}
-		
-	if (keyboard_check_pressed( ord("X") ) ) 
+			if (keyboard_check( ord("X") ) ) 
 	{
 			typing_speed = 100;
 	}
@@ -32,6 +31,7 @@ if (dialogue) {
 	{
 		typing_speed = 0.5;
 	}
+
 	
 	if (current_line == array_length(dialogue_text) ) {
 		if (c_l_t == 0)

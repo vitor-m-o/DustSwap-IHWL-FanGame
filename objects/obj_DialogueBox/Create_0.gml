@@ -1,5 +1,5 @@
 sprite_dialogue = spr_TemmieDialog; // default
-sound_dialogue = snd_TemVoice; // default
+sound_dialogue = snd_noise; // default
 ended_dialogue = false;
 
 dialogue = false;
@@ -18,5 +18,3 @@ last_time = 0;
 c_l_t = 0;   
 sound_music=0.4
 
-
-/// \n is a line break

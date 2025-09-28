@@ -9,7 +9,17 @@ if (instance_place(x, y, obj_Chara)) {
 			"* Yu must be neW In hEre!!!",
 			"* Dont worriez! \n  TeM will sHow you da Wai \n  dOwn HERE!!!"
 		];
-		obj_DialogueBox.typing_speed = 0.5;
+		if (keyboard_check( ord("X") ) ) 
+				{
+						obj_DialogueBox.typing_speed = 100;
+				}
+				
+				else
+				
+				{
+					obj_DialogueBox.typing_speed = 0.5;
+				}
+
 		obj_DialogueBox.sprite_dialogue = asset_get_index(spr_TemmieDialog);
 		obj_DialogueBox.sound_dialogue = asset_get_index(snd_TemVoice);
 		}
