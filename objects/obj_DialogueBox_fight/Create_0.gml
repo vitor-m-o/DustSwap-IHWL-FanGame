@@ -8,6 +8,8 @@ dialogue_text = [
 ];
 typing_speed = 0.2;
 
+variablefight=false;
+
 current_line = 0;
 text_index = 0;
 text_complete = false;
@@ -17,4 +19,3 @@ c = 0;
 last_time = 0;
 c_l_t = 0;   
 sound_music=0.4
-

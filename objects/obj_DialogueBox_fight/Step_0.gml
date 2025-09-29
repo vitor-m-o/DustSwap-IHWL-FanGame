@@ -42,5 +42,6 @@ if (dialogue) {
 		}
 		dialogue = false;
 		ended_dialogue = true;
+		variablefight=true;
 	}
 }
