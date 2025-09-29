@@ -52,5 +52,6 @@ menu_index = 1;
 debug = false;   
 main_menu = ["start", "options", "leave", "debug"];
 options_menu = ["volume", "-", "back"];
-debug_menu = ["room select", "back"];
+debug_menu = ["room select","fight select", "back"];
 room_select_menu = ["room_FlowerBed", "room_SnowdinEncounter", "room_Tem", "Back"];
+fight_select_menu = ["Temmie Tutorial fight", "Papyrus encounter", "Back"];

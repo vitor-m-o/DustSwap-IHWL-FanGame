@@ -2,7 +2,7 @@ draw_set_font(fnt_Dialogue);
 
 // generic dialogue
 if (dialogue) {
-    if (current_line != array_length(dialogue)) + 1 {
+    if (current_line != array_length(dialogue)) +1{
         if (current_time > last_time) {
 
 			draw_set_color(c_white);

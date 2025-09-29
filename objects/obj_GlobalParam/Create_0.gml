@@ -20,3 +20,4 @@ last_time = current_time;
 volume_animation = false;
 alpha = 1;
 fade_speed = 0.02;
+global.Volume=0.5;

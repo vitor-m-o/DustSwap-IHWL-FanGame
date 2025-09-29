@@ -23,9 +23,11 @@ if (instance_place(x, y, obj_Chara)) {
 		obj_DialogueBox.sprite_dialogue = asset_get_index(spr_TemmieDialog);
 		obj_DialogueBox.sound_dialogue = asset_get_index(snd_TemVoice);
 		}
-	else
+	else 
 	{
+		if obj_DialogueBox.ended_dialogue = true{
 		audio_pause_all();
 		room_goto(room_FightTem);
+		}
 	}
 }

@@ -9,7 +9,7 @@
   "canGenerateBitmap":true,
   "charset":0,
   "first":0,
-  "fontName":"8bitoperator JVE",
+  "fontName":"Determination Mono",
   "glyphOperations":0,
   "glyphs":{
     "32":{"character":32,"h":27,"offset":0,"shift":5,"w":5,"x":2,"y":2,},
@@ -134,10 +134,7 @@
   "sdfSpread":8,
   "size":20.0,
   "styleName":"Regular",
-  "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
-  },
+  "textureGroupId":null,
   "TTFName":"",
   "usesSDF":false,
 }

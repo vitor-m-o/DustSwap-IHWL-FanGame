@@ -10,6 +10,7 @@ switch(current_menu) {
     case "options": menu_items = options_menu; break;
     case "debug": menu_items = debug_menu; break;
     case "room_select": menu_items = room_select_menu; break;
+	case "fight_select": menu_items = fight_select_menu; break;
 }
 
 var start_y = 280;
