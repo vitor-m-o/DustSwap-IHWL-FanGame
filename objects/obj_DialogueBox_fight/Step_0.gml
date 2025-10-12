@@ -1,4 +1,4 @@
-if (dialogue) {
+if (dialogue) and (!pause) {
 
 	if (!text_complete) {
 		text_index += typing_speed;
@@ -42,6 +42,6 @@ if (dialogue) {
 		}
 		dialogue = false;
 		ended_dialogue = true;
-		variablefight=true;
+
 	}
 }

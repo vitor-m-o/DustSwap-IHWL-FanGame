@@ -1,7 +1,7 @@
 draw_set_font(fnt_Dialogue_fight);
 
 // generic dialogue
-if (dialogue) {
+if (dialogue) and (!pause) {
     if (current_line != array_length(dialogue)) +1{
         if (current_time > last_time) {
             if (current_line == 0) draw_sprite_ext(sprite_dialogue, 1, 120, 410, 1, 1, 0, c_white, 1);

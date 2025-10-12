@@ -1,1 +1,1 @@
-papaya=true;
+obj_DialogueBox_fight.pause = false;
