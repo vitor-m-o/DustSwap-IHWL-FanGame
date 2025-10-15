@@ -1,12 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"obj_TravelCollision_ROOM2entrance",
+  "%Name":"obj_coll_SnowPap",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_TravelCollision_ROOM2entrance",
+  "name":"obj_coll_SnowPap",
   "overriddenProperties":[],
   "parent":{
     "name":"Objects",
@@ -31,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_TravelColission",
-    "path":"sprites/spr_TravelColission/spr_TravelColission.yy",
+    "name":"spr_FightCollision",
+    "path":"sprites/spr_FightCollision/spr_FightCollision.yy",
   },
   "spriteMaskId":null,
   "visible":true,

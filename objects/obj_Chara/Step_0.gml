@@ -14,7 +14,7 @@ if (control)
 {
 	if (keyboard_check(vk_left))
 	{
-		if (!instance_place(x - 1, y, obj_Collision))
+		if (!instance_place(x - 1, y, obj_coll_Wall))
 		{
 			x = x - velocity;
 			if (current_time > last_time)
@@ -37,7 +37,7 @@ if (control)
 	}
 	if (keyboard_check(vk_right))
 	{
-		if (!place_meeting(x + velocity, y, obj_Collision))
+		if (!place_meeting(x + velocity, y, obj_coll_Wall))
 		{
 			x = x + velocity;
 			if (current_time > last_time)
@@ -60,7 +60,7 @@ if (control)
 	}
 	if (keyboard_check(vk_up))
 	{
-		if (!place_meeting(x, y - velocity, obj_Collision))
+		if (!place_meeting(x, y - velocity, obj_coll_Wall))
 		{
 			y = y - velocity;
 			if (current_time > last_time)
@@ -83,7 +83,7 @@ if (control)
 	}
 	if (keyboard_check(vk_down))
 	{
-		if (!place_meeting(x, y + velocity, obj_Collision))
+		if (!place_meeting(x, y + velocity, obj_coll_Wall))
 		{
 			y = y + velocity;
 				if (c < 3 and c > -1)

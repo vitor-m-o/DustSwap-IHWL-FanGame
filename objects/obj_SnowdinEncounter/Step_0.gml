@@ -4,7 +4,7 @@ if (keyboard_check_pressed(vk_enter))
 	audio_stop_sound(snd_Cold);
 }
 
-if (collision_rectangle(obj_Chara.x, obj_Chara.y, x+32, y+32, obj_FightCollision, false, true)) {
+if (collision_rectangle(obj_Chara.x, obj_Chara.y, x+32, y+32, obj_coll_SnowPap, false, true)) {
 	dialogue = true;
 	
 	if (current_time > last_time_dialogue and PapyrusIndexSnowdin > 1)
