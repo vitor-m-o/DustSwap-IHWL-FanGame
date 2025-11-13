@@ -1,11 +1,12 @@
 {
   "$GMObject":"",
-  "%Name":"obj_coll_Wall",
+  "%Name":"obj_TravelCollision_ROOM1exit",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_coll_Wall",
+  "name":"obj_TravelCollision_ROOM1exit",
   "overriddenProperties":[],
   "parent":{
     "name":"Objects",
@@ -30,12 +31,9 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_Collision",
-    "path":"sprites/spr_Collision/spr_Collision.yy",
+    "name":"spr_TravelColission",
+    "path":"sprites/spr_TravelColission/spr_TravelColission.yy",
   },
-  "spriteMaskId":{
-    "name":"spr_Collision",
-    "path":"sprites/spr_Collision/spr_Collision.yy",
-  },
+  "spriteMaskId":null,
   "visible":true,
 }
