@@ -107,7 +107,7 @@
     "124":{"character":124,"h":26,"offset":5,"shift":13,"w":3,"x":34,"y":30,},
     "125":{"character":125,"h":26,"offset":2,"shift":13,"w":8,"x":24,"y":30,},
     "126":{"character":126,"h":26,"offset":2,"shift":13,"w":11,"x":2,"y":114,},
-    "9647":{"character":9647,"h":26,"offset":4,"shift":20,"w":12,"x":15,"y":114,},
+    "9647":{"character":9647,"h":26,"offset":4,"shift":13,"w":5,"x":15,"y":114,},
   },
   "hinting":0,
   "includeTTF":false,
@@ -134,7 +134,10 @@
   "sdfSpread":8,
   "size":16.0,
   "styleName":"Regular",
-  "textureGroupId":null,
+  "textureGroupId":{
+    "name":"Default",
+    "path":"texturegroups/Default",
+  },
   "TTFName":"",
   "usesSDF":false,
 }

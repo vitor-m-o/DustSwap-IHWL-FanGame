@@ -1,6 +1,5 @@
 //vitor WHEN I GET YOU
 
-
 var menu_items;
 
 switch(current_menu) {
@@ -28,7 +27,7 @@ if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(ord("Z"))) {
     switch(current_menu) {
         case "main":
             switch(menu_index) {
-                case 1: global.tempo_inicio = current_time; room_goto(room_FlowerBed); break;
+                case 1: global.tempo_inicio = current_time; room_goto(room_SnowBed); break;
                 case 2: current_menu = "options"; menu_index = 1; break;
                 case 3: game_end(); break;
                 case 4: current_menu = "debug"; menu_index = 1; break;

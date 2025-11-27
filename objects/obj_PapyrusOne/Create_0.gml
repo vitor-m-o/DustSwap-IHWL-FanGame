@@ -60,7 +60,5 @@ attack_timer = 0;
 // Defina a sequência de ataques.
 attack_sequence = [
     [scr_bone_attack, 2, 200], // Passa a velocidade e a duração
-    [scr_bone_attack, 5, 500], // Passa a velocidade e a duração
-    [scr_bone_attack, 10, 500], // Passa a velocidade e a duração
     //[scr_papyrus_blaster_attack, 20],
 ];

@@ -1,19 +1,27 @@
 draw_set_font(fnt_Fight);
 
-draw_text(30, 385, "CHARA");
-draw_text(150, 385, "LV");
-draw_text(180, 385, global.PlayerLV);
-draw_text(250, 385, "HP");
+draw_sprite_ext(spr_icn_Chara, 0, 30, 387, 2, 2, 0, c_white, 1);
+draw_text(70, 385, "CHARA");
+
+draw_sprite_ext(spr_icon_LV, 0, 170, 392, 2.6, 2.6, 0, c_white, 1);
+draw_text(197, 385, "LV");
+draw_text(230, 385, global.PlayerLV);
+
+draw_sprite_ext(spr_icn_Bandade, 0, 260, 387, 2, 2, 0, c_white, 1);
+draw_text(285, 385, "HP");
 
 draw_set_color(c_red);
-draw_rectangle(280, 391, 380, 408, false);
+draw_rectangle(320, 394, 420, 411, false);
 draw_set_color(c_green);
-draw_rectangle(280, 391, 280 + lerp(0, 100, global.PlayerHP / global.PlayerMaxHP), 408, false);
+draw_rectangle(320, 394, 320 + lerp(0, 100, global.PlayerHP / global.PlayerMaxHP), 411, false);
 draw_set_color(c_white);
 
-draw_text(400, 385, global.PlayerHP);
-draw_text(425, 385, "/");
-draw_text(440, 385, global.PlayerMaxHP);
+draw_text(430, 385, global.PlayerHP);
+draw_text(460, 385, "/");
+draw_text(475, 385, global.PlayerMaxHP);
+
+draw_sprite_ext(spr_icn_Shield, global.defense, 538, 405, 2, 2, 0, c_white, 1);
+draw_text(553, 385, "DF");
 
 if (player_turn)
 {

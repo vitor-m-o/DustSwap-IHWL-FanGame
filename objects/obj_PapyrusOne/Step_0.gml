@@ -56,18 +56,18 @@ if (move_x < 50)
 //head_swing = sin(animation_time) * 0.5;
 var t = sin(animation_time);
 
-/*
+
 if (t > 0) {
     head_swing = t * 2;
 	//torso_swing = t * 0.5;
-	arms_swing = t * 0.8;
+	//arms_swing = t * 0.8;
 	//coat_thing_swing = t * 0.3;
 } else {
     head_swing = t * 0.8;
 	//torso_swing = t * 1.5
-	arms_swing = t * 2;
+	//arms_swing = t * 2;
 }
-*/
+
 
 //arm_swing = sin(animation_time) * 10;
 detail_swing = sin(animation_time + pi + 0.5) * 5;

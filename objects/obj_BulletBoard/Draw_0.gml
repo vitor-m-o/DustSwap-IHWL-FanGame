@@ -17,10 +17,10 @@ draw_set_alpha(1);
 
 // draw the white part of the bullet board
 draw_set_color(c_white);
-draw_rectangle(border_l - 2, border_u - 2, border_l + 2, border_d + 2, false);
-draw_rectangle(border_r - 2, border_u - 2, border_l + 2, border_u + 2, false);
-draw_rectangle(border_r - 2, border_d - 2, border_l + 2, border_d + 2, false);
-draw_rectangle(border_r - 2, border_u - 2, border_r + 2, border_d + 2, false);
+draw_rectangle(border_l - 3.5, border_u - 3.5, border_l + 3.5, border_d + 3.5, false);
+draw_rectangle(border_r - 3.5, border_u - 3.5, border_l + 3.5, border_u + 3.5, false);
+draw_rectangle(border_r - 3.5, border_d - 3.5, border_l + 3.5, border_d + 3.5, false);
+draw_rectangle(border_r - 3.5, border_u - 3.5, border_r + 3.5, border_d + 3.5, false);
 
 // blur the black part of the bulllet board
 draw_set_color(c_black);

@@ -1,7 +1,5 @@
-
- // look at my code dawg im going to jail
+// look at my code dawg im going to jail
 // font looks so fucked up eew...
-
 
 draw_set_font(fnt_Undertale);
 

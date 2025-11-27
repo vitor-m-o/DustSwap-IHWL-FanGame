@@ -3,6 +3,15 @@ if (keyboard_check( ord("C") ) )
 	global.PlayerHP -= 1;
 }
 
+if (keyboard_check_pressed(ord("F"))) 
+{
+	if (global.defense < 3)
+	{
+		global.defense += 1;
+	}
+}
+
+
 //dev temporary test thingy
 
 if (global.PlayerHP <= 0)

@@ -8,6 +8,9 @@ acted = 0;
 item = false;
 mercy = false;
 
+//debug
+last_pressed = false;
+
 // options
 c = 1; // x
 c2 = 1; // y
