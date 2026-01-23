@@ -18,3 +18,14 @@ last_time = 0;
 c_l_t = 0;   
 sound_music=0.4
 
+spr_scale = 2;
+
+can_continue = true;
+can_type = true;
+
+text_width = 550; // without dialogue sprite
+text_width = 400; // with dialogue sprite
+
+x_text = 180;
+
+skip = false;

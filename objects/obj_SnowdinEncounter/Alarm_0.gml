@@ -1,0 +1,1 @@
+obj_DialogueBox.can_continue = true;

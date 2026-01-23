@@ -1,4 +1,4 @@
-// The action rpg interface
+// Important stuff
 player_turn = true;
 select = true;
 fight = false;
@@ -7,6 +7,30 @@ act = false;
 acted = 0;
 item = false;
 mercy = false;
+is_dead = false;
+defense = 1;
+dodge_chance = 0;
+max_hp = 1;
+hp = 1;
+damage_hit = false;
+
+enemy_x = 0;
+enemy_y = 0;
+enemy_width = 0;
+enemy_height = 0;
+
+// alarm debug thing
+second = 60;
+
+//animations 
+waiting_animation_slash = false;
+waiting_animation_health = false;
+waiting_animation_miss = false;
+
+finish_turn_fight = false;
+
+bullet_box_message = "default.";
+character_name = "default";
 
 //debug
 last_pressed = false;
@@ -52,3 +76,5 @@ if (!variable_global_exists("Act")) {
 text_index = 0;
 typing_speed = 0.5; 
 text_complete = false;
+
+interaction_step = 1;

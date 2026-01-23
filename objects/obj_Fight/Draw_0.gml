@@ -1,4 +1,5 @@
 draw_set_font(fnt_Fight);
+draw_set_color(c_white);
 
 draw_sprite_ext(spr_icn_Chara, 0, 30, 387, 2, 2, 0, c_white, 1);
 draw_text(70, 385, "CHARA");
@@ -27,7 +28,7 @@ if (player_turn)
 {
 	if (select)
 	{
-		draw_text(obj_BulletBoard.border_l + 12, obj_BulletBoard.border_u + 10, "* What is he doing here?");
+		draw_text(obj_BulletBoard.border_l + 12, obj_BulletBoard.border_u + 10, bullet_box_message);
 		if (c == 1) 
 		{
 			i1 = 1; 
@@ -73,7 +74,7 @@ if (player_turn)
 		
 		if (!attack)
 		{
-			draw_text(obj_BulletBoard.border_l + 52, obj_BulletBoard.border_u + 10, "* Just Papyrus - ");
+			draw_text(obj_BulletBoard.border_l + 52, obj_BulletBoard.border_u + 10, character_name);
 			obj_Soul.x = obj_BulletBoard.border_l + 32;
 			obj_Soul.y = obj_BulletBoard.border_u + 25;
 			last_time = current_time + 1400;
@@ -105,6 +106,9 @@ if (player_turn)
 			
 			if (hit)
 			{
+				if (alarm[0] <= 0) {
+				    alarm_set(0, second / 15);
+				}
 				if (reverse)
 				{		
 					draw_set_alpha(c3);
@@ -112,7 +116,6 @@ if (player_turn)
 					draw_rectangle(x1 - 2, y1 - 2, x2 + 4, y2 + 4, false);
 					draw_set_color(c_black);
 					draw_rectangle(x1, y1, x2 + 2, y2 + 2, false);
-					reverse = !reverse;
 				}
 				else
 				{
@@ -121,22 +124,98 @@ if (player_turn)
 					draw_rectangle(x1 - 2, y1 - 2, x2 + 4, y2 + 4, false);
 					draw_set_color(c_white);
 					draw_rectangle(x1, y1, x2 + 2, y2 + 2, false);
-					reverse = !reverse;
 				}
 				
-				if (current_time > last_hit)
+				if (current_time > last_hit && !waiting_animation_slash)
 				{
-					fight = false;
-					attack = false;
-					hit = false;
-					x1 = 100;
-					y1 = 280;
-					x2 = 100;
-					y2 = 370;
-					player_turn = false;
-					obj_Soul.x = obj_BulletBoard.border_r/2; 
-					obj_Soul.y = obj_BulletBoard.border_d/2;
+					obj_Slash.image_alpha = 1;
+				    var damage = 0;
+    
+				    var dice = random(100);
+        
+				    if (dice < dodge_chance) {
+				        damage = 0;
+				        show_debug_message("MISSED SANS!");
+				    } else {
+						damage_hit = true;
+				        damage = max(1, global.PlayerAttack - defense); 
+				        hp -= damage;
+				        show_debug_message("DAMAGE CAUSED: " + string(damage));
+				        show_debug_message("HP: " + string(hp));
+				    }
+        
+					// win
+				    if (hp <= 0) {
+				        is_dead = true;
+				        // Death Sound
+				        instance_destroy(); 
+				        room_goto_next(); //temp
+				    }
+					
+					waiting_animation_slash = true
+					
 				}
+				
+				if (waiting_animation_slash  && current_time > last_hit)
+				{	
+					// finished animation
+					if (obj_Slash.image_index >= 8)
+					{
+						//reset
+						obj_Slash.image_alpha = 0;
+						
+						if (damage_hit)
+						{
+							waiting_animation_health = true;
+						}
+						else
+						{
+							waiting_animation_miss = true;
+						}
+						
+					}
+				}
+				else
+				{
+					obj_Slash.image_alpha = 0;
+					obj_Slash.image_index = 0;
+				}
+				
+				if (waiting_animation_health)
+				{
+					if (obj_HealthBar.completed)
+					{
+						finish_turn_fight = true;
+					}
+				}
+				
+				if (waiting_animation_miss)
+				{
+					if (obj_Miss.completed)
+					{
+						finish_turn_fight = true;
+					}
+				}
+				
+				if (finish_turn_fight)
+				{
+						show_debug_message("should have ended");
+						damage_hit = false;
+						waiting_animation_health = false;
+						waiting_animation_miss = false;
+						waiting_animation_slash = false;
+						finish_turn_fight = false;
+						// return to the enemy turn
+						fight = false;
+						attack = false;
+						hit = false;
+						x1 = 100; y1 = 280; x2 = 100; y2 = 370;
+						player_turn = false;
+						obj_Soul.x = obj_BulletBoard.border_r/2; 
+						obj_Soul.y = obj_BulletBoard.border_d/2;
+						obj_Soul.visible = true;
+				}
+				
 			}
 			else if ( current_time > last_time and !player_turn)
 			{

@@ -1,0 +1,1 @@
+obj_SnowdinEncounter.collision_fight = true;

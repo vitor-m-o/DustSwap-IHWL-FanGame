@@ -1,1 +1,0 @@
-y = obj_Chara.y - 12

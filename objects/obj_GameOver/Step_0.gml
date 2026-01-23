@@ -13,7 +13,8 @@ if (global.defense != 3)
 		{
 			audio_stop_all();
 			video_close();
-			room_goto_previous();
+			global.PlayerHP = global.PlayerMaxHP;
+			room_goto(global.SaveRoom);
 		}
 	}
 	else

@@ -1,0 +1,1 @@
+part_particles_clear(global.P_System);

@@ -1,52 +1,41 @@
-// WHY WHY WHY THE FUCK ARE THESE IN HERRREERERERERDVBVXV
-
 audio_play_sound(snd_FightSelect, 1, false);
 c = 1;
 options = false;
-global.tempo_inicio = current_time;
-global.defense = 0;
 
-global.Pocket = ds_list_create();
-global.Chest  = ds_list_create();
+x_mountain = 0;
+y_mountain = 0;
 
-global.pie = {
-    name: "Pie",
-    heal: 90
-};
+x_mountain_ext = 322 * 3.1;
+y_mountain_ext = 0;
 
-global.hot_tea = {
-    name: "Hot Tea",
-    heal: 5
-};
+velocity_mountain = 1;
 
-global.ice = {
-    name: "Ice",
-    heal: 20
-};
+y_logo_final = 100;
+y_logo_actual = room_height/2;
 
-global.candy = {
-    name: "Candy",
-    heal: 15
-};
+y_start_final = 280;
+y_start_actual = room_height/2;
 
-global.taco = {
-    name: "Taco",
-    heal: 35
-};
+y_options_final = 280 + 30 * 1;
+y_options_actual = room_height/2;
 
-global.mustard = {
-    name: "Mustard",
-    heal: 40
-};
+y_leave_final =  280 + 30 * 2;
+y_leave_actual = room_height/2;
 
-ds_list_add(global.Pocket, global.pie);
-ds_list_add(global.Pocket, global.hot_tea);
-ds_list_add(global.Pocket, global.ice);
-ds_list_add(global.Pocket, global.candy);
+y_debug_final =  280 + 30 * 3;
+y_debug_actual = room_height/2;
 
-ds_list_add(global.Chest, global.taco);
-ds_list_add(global.Chest, global.mustard);
-//
+Smooth_Speed = 0.1;
+
+intro_done = false;
+
+start_intro = false;
+start_intro_done = false;
+black_alpha = 0;
+
+audio_gain = 0.4;
+audio_stop_all();
+audio_play_sound(snd_Menu, 1, true, audio_gain);
 
 current_menu = "main";
 menu_index = 1; 

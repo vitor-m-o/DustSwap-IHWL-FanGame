@@ -37,5 +37,5 @@
     "name":"spr_Collision",
     "path":"sprites/spr_Collision/spr_Collision.yy",
   },
-  "visible":true,
+  "visible":false,
 }

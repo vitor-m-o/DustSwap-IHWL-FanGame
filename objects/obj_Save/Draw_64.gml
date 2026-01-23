@@ -1,23 +1,23 @@
-draw_set_font(fnt_OverWorld);
+draw_set_font(fnt_Undertale);
 		
 if (save)
 {
 	draw_set_color(c_white);
-	draw_rectangle(obj_Camera.x - 82, obj_Camera.y - 42, obj_Camera.x + 82, obj_Camera.y + 22, false);
+	draw_rectangle(_gui_w - 154, _gui_h - 64, _gui_w + 154, _gui_h + 59, false);
 	draw_set_color(c_black);
-	draw_rectangle(obj_Camera.x - 80, obj_Camera.y - 40, obj_Camera.x + 80, obj_Camera.y + 20, false);
+	draw_rectangle(_gui_w - 150, _gui_h - 60, _gui_w + 150, _gui_h + 55, false);
 	draw_set_color(c_white)
 	if (save_animation) draw_set_color(c_yellow);
-	draw_text(obj_Camera.x - 70, obj_Camera.y - 38, "CHARA");
-	draw_text(obj_Camera.x - 10, obj_Camera.y - 38, "LV");
-	draw_text(obj_Camera.x + 7, obj_Camera.y - 38, global.PlayerLV);
-	draw_text(obj_Camera.x + 41, obj_Camera.y - 38, 60 + global.MinutesPlayed);
-	draw_text(obj_Camera.x + 56, obj_Camera.y - 38, ":");
-	draw_text(obj_Camera.x + 60, obj_Camera.y - 38, seconds);
-	draw_text(obj_Camera.x - 70, obj_Camera.y - 18, "Snowdin Encounter");
+	draw_text(_gui_w - 125, _gui_h - 44, "CHARA");
+	draw_text(_gui_w - 35, _gui_h - 44, "LV");
+	draw_text(_gui_w - 5, _gui_h - 44, global.PlayerLV);
+	draw_text(_gui_w + 47, _gui_h - 44, 60 + global.MinutesPlayed);
+	draw_text(_gui_w + 73, _gui_h - 44, ":");
+	draw_text(_gui_w + 85, _gui_h - 44, seconds);
+	draw_text(_gui_w - 125, _gui_h - 18, "Snowdin Encounter");
 	if (save_animation)
 	{
-		draw_text(obj_Camera.x - 60, obj_Camera.y + 3, "File saved.");
+		draw_text(_gui_w - 100, _gui_h + 20, "File saved.");
 		if (current_time > last_time_four)
 		{
 			save_animation = false;
@@ -28,10 +28,10 @@ if (save)
 	}
 	else
 	{	
-		if (c_save == 1) x_soul = - 70; else x_soul = + 10;
-		draw_sprite_ext(spr_Soul, 0, obj_Camera.x + x_soul, obj_Camera.y + 12, 0.55, 0.55, 0, c_white, 1);
-		draw_text(obj_Camera.x - 60, obj_Camera.y + 3, "Save");
-		draw_text(obj_Camera.x + 20, obj_Camera.y + 3, "Return");
+		if (c_save == 1) x_soul = - 114; else x_soul = + 10;
+		draw_sprite_ext(spr_Soul, 0, _gui_w + x_soul, _gui_h + 32, 0.95, 0.95, 0, c_white, 1);
+		draw_text(_gui_w - 100, _gui_h + 20, "Save");
+		draw_text(_gui_w + 25, _gui_h + 20, "Return");
 		seconds = (global.SecondsPlayed < 10) ? "0" + string(global.SecondsPlayed) : string(global.SecondsPlayed);
 		last_time_four = current_time + 1000;
 	}

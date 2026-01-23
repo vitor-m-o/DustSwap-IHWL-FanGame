@@ -8,6 +8,11 @@ if (keyboard_check_pressed(vk_pageup) )
 	room_goto_next();
 }
 
+if (keyboard_check_pressed(vk_backspace) ) 
+{
+	global.Volume = 0;	
+}
+
 if (keyboard_check_pressed(vk_f4) ) 
 {
 	if (inverter)

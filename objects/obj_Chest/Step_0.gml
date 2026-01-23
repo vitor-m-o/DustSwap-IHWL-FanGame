@@ -1,4 +1,3 @@
-
 if (chest)
 {
 	if (ds_list_size(global.Pocket) < c_save and c_save != 9 and c_chest == 1)
@@ -153,7 +152,12 @@ if (chest)
 			else if (c_chest == 2)
 			{
 				audio_play_sound(snd_FightSelect, 1, false);
-				obj_Chara.control = true;
+				with (obj_Chara) 
+				{
+					state = PLAYER_STATE.FREE;
+					image_speed = 0;     // Stop animation
+					image_index = 0;     // Reset frame
+				}
 				chest = false;
 				c_chest = 1;
 			}
@@ -161,6 +165,7 @@ if (chest)
 	}
 }
 
+/*
 if (instance_place(x, y, obj_Chara) and keyboard_check_pressed( ord("Z") ) )
 {
     if (!chest)
@@ -168,7 +173,7 @@ if (instance_place(x, y, obj_Chara) and keyboard_check_pressed( ord("Z") ) )
 		if (c_save != 9)
 		{
 			audio_play_sound(snd_FightSelect, 1, false);
-			obj_Chara.control = false; 
+			obj_Chara.state = PLAYER_STATE.LOCKED;
 			chest = true;
 			c_save = 9;
 			c_chest = 1;
@@ -179,3 +184,4 @@ if (instance_place(x, y, obj_Chara) and keyboard_check_pressed( ord("Z") ) )
 		}
 	} 
 }
+*/

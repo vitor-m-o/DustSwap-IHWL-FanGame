@@ -264,7 +264,7 @@ if (player_turn)
 				c = 3;
 			}
 		
-			if (keyboard_check_pressed( ord("Z") ) )
+			if (keyboard_check_pressed( ord("Z") ) && interaction_step == 1)
 			{
 				if (page == 1)
 				{
@@ -356,6 +356,13 @@ if (player_turn)
 						}
 					}
 				}
+				interaction_step = 2;
+				io_clear();
+				//player_turn = false;
+			}
+			else if (keyboard_check_pressed( ord("Z") ) && interaction_step == 2)
+			{
+				interaction_step = 1;
 				player_turn = false;
 			}
 		}

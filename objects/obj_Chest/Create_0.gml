@@ -17,7 +17,7 @@ PapyrusIndexSnowdin = 0;
 snowX = 0;
 snowA = 0;
 
-audio_play_sound(snd_Cold, 1, true);
+audio_play_sound(snd_Rain, 1, true);
 
 near_dist  = 64;   
 far_dist   = 100; 
@@ -32,3 +32,6 @@ seconds = 0;
 save_animation = false;
 
 reverse = true;
+
+_gui_w = display_get_gui_width() / 2; 
+_gui_h = display_get_gui_height() / 2; 

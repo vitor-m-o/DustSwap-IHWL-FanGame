@@ -11,6 +11,7 @@ if (current_time > last_time)
 	last_time = current_time + 500;
 }
 
+/*
 if (instance_place(x, y, obj_Chara) and keyboard_check_pressed( ord("Z") ) and !save_animation )
 {
     if (save && c_save == 1)
@@ -31,6 +32,7 @@ if (instance_place(x, y, obj_Chara) and keyboard_check_pressed( ord("Z") ) and !
 		obj_Chara.control = false; 
 	} 
 }
+*/
 
 if (save and !save_animation )
 {

@@ -1,23 +1,31 @@
+global.RainIntensity = 0.5;
 dialogue = false;
 last_time = current_time;
+last_time_two = current_time;
 last_time_three = current_time;
 last_time_four = current_time;
 last_time_dialogue = 0;
+
+snow_intro = true;
+
+collision_fight = false;
 
 save = false;
 chest = false;
 
 //steps
-c = 1;
+c = 0;
+c_l_t = 0;
 
 // draw
-PapyrusIndexSnowdin = 0;
+PapyrusIndexSnowdin = 21;
 
 // snowy
 snowX = 0;
 snowA = 0;
 
-audio_play_sound(snd_Cold, 1, true);
+audio_stop_all();
+audio_play_sound(snd_Rain, 1, true, 0.3); // temp desactivated
 
 near_dist  = 64;   
 far_dist   = 100; 
@@ -32,3 +40,5 @@ seconds = 0;
 save_animation = false;
 
 reverse = true;
+
+global.leafAlpha = 1;
