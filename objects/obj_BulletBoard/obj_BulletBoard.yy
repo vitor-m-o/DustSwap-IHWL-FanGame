@@ -10,8 +10,8 @@
   "name":"obj_BulletBoard",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FIGHT",
+    "path":"folders/Objects/FIGHT.yy",
   },
   "parentObjectId":null,
   "persistent":false,

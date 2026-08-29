@@ -25,7 +25,8 @@ snowX = 0;
 snowA = 0;
 
 audio_stop_all();
-audio_play_sound(snd_Rain, 1, true, 0.3); // temp desactivated
+audio_play_sound(snd_Rain, 1, true, 0.1); // temp desactivated
+audio_play_sound(snd_introtest, 1, true, 0.5); // temp desactivated
 
 near_dist  = 64;   
 far_dist   = 100; 
@@ -42,3 +43,5 @@ save_animation = false;
 reverse = true;
 
 global.leafAlpha = 1;
+
+obj_Camera.zoom_target = 0.8;

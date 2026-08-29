@@ -144,7 +144,7 @@ if (move == "left" || (keyboard_check(vk_left) && control) )
 		x = x - velocity;
 		if (current_time > last_time)
 		{
-			if (c < 9 and c > 7)
+			if (c < 11 and c > 7)
 			{
 				if (current_time > last_time)
 				{
@@ -167,7 +167,7 @@ if (move == "right" || (keyboard_check(vk_right) && control) )
 		x = x + velocity;
 		if (current_time > last_time)
 		{
-			if (c < 11 and c > 9)
+			if (c < 15 and c > 11)
 			{
 				if (current_time > last_time)
 				{
@@ -177,7 +177,7 @@ if (move == "right" || (keyboard_check(vk_right) && control) )
 			}
 			else
 			{
-				c = 10;
+				c = 12;
 			}
 			last_time = current_time + 160;
 		}

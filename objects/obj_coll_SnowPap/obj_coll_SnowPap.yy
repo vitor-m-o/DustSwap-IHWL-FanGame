@@ -9,8 +9,8 @@
   "name":"obj_coll_SnowPap",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"System",
+    "path":"folders/Objects/System.yy",
   },
   "parentObjectId":{
     "name":"obj_interact_father",

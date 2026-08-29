@@ -10,8 +10,8 @@
   "name":"obj_CampfireMinigame",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Dark Forest Section 1",
+    "path":"folders/Objects/Dark Forest/Dark Forest Section 1.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"7565da1e-c18f-4201-845a-3d4aa9d58be0","name":"7565da1e-c18f-4201-845a-3d4aa9d58be0","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"c964a089-5bc1-4ffc-9c29-153bdded7d60","name":"c964a089-5bc1-4ffc-9c29-153bdded7d60","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":156,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"e7ef6eb9-715f-4dce-9b25-df20e2ff609d","blendMode":0,"displayName":"default","isLocked":false,"name":"e7ef6eb9-715f-4dce-9b25-df20e2ff609d","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"497ba4c5-f51e-4e86-8f6f-915d49eefde0","blendMode":0,"displayName":"default","isLocked":false,"name":"497ba4c5-f51e-4e86-8f6f-915d49eefde0","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_Mountain",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7565da1e-c18f-4201-845a-3d4aa9d58be0","path":"sprites/spr_Mountain/spr_Mountain.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"c3685d85-30af-4d50-ae00-252e5f8eda18","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c964a089-5bc1-4ffc-9c29-153bdded7d60","path":"sprites/spr_Mountain/spr_Mountain.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"3a3a30d1-a029-4220-867a-f6ce473f8800","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

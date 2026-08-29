@@ -1,7 +1,7 @@
 draw_set_font(fnt_Dialogue);
 
 // generic dialogue
-if (dialogue) {
+if (dialogue && visible_ui) {
     if (current_line != array_length(dialogue)) +1{
         if (current_time > last_time) {
 
@@ -15,7 +15,10 @@ if (dialogue) {
 
             if (current_line >0 ) {
                 if (!text_complete && current_time > last_animation) {
-                    if (c == 0 || c == 2) c += 1; else c -= 1;
+					if (animate)
+					{
+						if (c == 0 || c == 2) c += 1; else c -= 1;
+					}
                     last_animation = current_time + 50;
                 }
                 draw_sprite_ext(sprite_dialogue, c, 120, 410, spr_scale, spr_scale, 0, c_white, 1);

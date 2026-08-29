@@ -10,8 +10,8 @@
   "name":"obj_Fallen",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Fallen",
+    "path":"folders/Objects/Fallen.yy",
   },
   "parentObjectId":null,
   "persistent":false,

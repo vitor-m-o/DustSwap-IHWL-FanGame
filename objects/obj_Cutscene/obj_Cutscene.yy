@@ -11,8 +11,8 @@
   "name":"obj_Cutscene",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Dark Forest Encounter",
+    "path":"folders/Objects/Dark Forest/Dark Forest Encounter.yy",
   },
   "parentObjectId":null,
   "persistent":false,

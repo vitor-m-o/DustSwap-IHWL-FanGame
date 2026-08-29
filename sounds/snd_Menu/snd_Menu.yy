@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":57.660793,
+  "duration":186.69714,
   "exportDir":"",
   "name":"snd_Menu",
   "parent":{

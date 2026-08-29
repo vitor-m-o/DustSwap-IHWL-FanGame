@@ -9,8 +9,8 @@
   "name":"obj_EnemyAttacks",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FIGHT",
+    "path":"folders/Objects/FIGHT.yy",
   },
   "parentObjectId":null,
   "persistent":false,

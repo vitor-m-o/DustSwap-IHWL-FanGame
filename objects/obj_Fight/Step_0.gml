@@ -11,7 +11,6 @@ if (keyboard_check_pressed(ord("F")))
 	}
 }
 
-
 //dev temporary test thingy
 
 if (global.PlayerHP <= 0)
@@ -95,34 +94,31 @@ if (player_turn)
 			if (!text_complete) 
 			{
 				text_index += typing_speed;
-    
 				
 				if (text_index >= string_length(global.Act[|acted-1].action1)) 
 				{
 					text_index = string_length(global.Act[|acted-1].action1);
 					text_complete = true;
-					player_turn = false;
 				}
-				audio_sound_gain(snd_PapyrusDialogue, 1, 0);
-				audio_play_sound(snd_PapyrusDialogue, 1, false);
+				//audio_sound_gain(snd_PapyrusDialogue, 1, 0);
+				//audio_play_sound(snd_PapyrusDialogue, 1, false);
 			}
-
-			if (text_complete && keyboard_check_pressed( ord("Z") ) ) 
+			else
 			{
-				acted = 0;
-							
-				/*
-				if (current_line < array_length(global.Act[|0].action1) - 1) {
-					current_line += 1;
+				if (keyboard_check_pressed( ord("Z") ) )
+				{
+					player_turn = false;
+					act = false;
+					acted = 0;
 					text_index = 0;
 					text_complete = false;
-				} 
-				else {
-					current_line += 1; 
+					select = true;
 				}
-				*/
 			}
+			
 		}
+		else
+		{
 			if (keyboard_check_pressed( ord("X") )) 
 			{
 				act = false;
@@ -132,7 +128,7 @@ if (player_turn)
 				select = true;
 				c = 2;
 			}
-		
+				
 			if (keyboard_check_pressed( ord("Z") ) )
 			{
 				if (ds_list_size(global.Act) > 0) {
@@ -163,6 +159,7 @@ if (player_turn)
 					}
 				}
 			}
+		}
 		
 		if (keyboard_check_pressed(vk_right))
 		{
@@ -245,7 +242,7 @@ if (player_turn)
 		}
 	}
 	else if (item)
-	{			
+	{
 		if (!ds_list_size(global.Pocket) > 0)
 		{
 			if (keyboard_check_pressed( ord("Z") ) )
@@ -257,46 +254,47 @@ if (player_turn)
 		}
 		else
 		{
-			if (keyboard_check_pressed( ord("X") )) 
+			if (interaction_step == 1)
 			{
-				item = false;
-				select = true;
-				c = 3;
+				if (keyboard_check_pressed( ord("X") )) 
+				{
+					item = false;
+					select = true;
+					c = 3;
+				}
 			}
 		
 			if (keyboard_check_pressed( ord("Z") ) && interaction_step == 1)
-			{
+			{	
+				text_complete = false;
+				
 				if (page == 1)
 				{
 					if (ds_list_size(global.Pocket) > 0) {
 						if (c == 1 and c2 == 1) 
 						{
-							global.PlayerHP += global.Pocket[|0].heal;
-							ds_list_delete(global.Pocket, 0);
+							item_number = 0;
 						}
 					}
 
 					if (ds_list_size(global.Pocket) > 1) {
 						if (c == 2 and c2 == 1)
 						{
-							global.PlayerHP += global.Pocket[|1].heal;
-							ds_list_delete(global.Pocket, 1);
+							item_number = 1;
 						}
 					}
 
 					if (ds_list_size(global.Pocket) > 2) {
 						if (c == 1 and c2 == 2) 
 						{
-							global.PlayerHP += global.Pocket[|2].heal;
-							ds_list_delete(global.Pocket, 2);
+							item_number = 2;
 						}
 					}
 	
 					if (ds_list_size(global.Pocket) > 3) {
 						if (c == 2 and c2 == 2) 
 						{
-							global.PlayerHP += global.Pocket[|3].heal;
-							ds_list_delete(global.Pocket, 3);
+							item_number = 3;
 						}
 					}
 				}
@@ -305,35 +303,32 @@ if (player_turn)
 					if (ds_list_size(global.Pocket) > 4) {
 						if (c == 1 and c2 == 1) 
 						{
-							global.PlayerHP += global.Pocket[|4].heal;
-							ds_list_delete(global.Pocket, 4);
+							item_number = 4;
 						}
 					}
 
 					if (ds_list_size(global.Pocket) > 5) {
 						if (c == 2 and c2 == 1)
 						{
-							global.PlayerHP += global.Pocket[|5].heal;
-							ds_list_delete(global.Pocket, 5);
+							item_number = 5;
 						}
 					}
 
 					if (ds_list_size(global.Pocket) > 6) {
 						if (c == 1 and c2 == 2) 
 						{
-							global.PlayerHP += global.Pocket[|6].heal;
-							ds_list_delete(global.Pocket, 6);
+							item_number = 6;
 						}
 					}
 	
 					if (ds_list_size(global.Pocket) > 7) {
 						if (c == 2 and c2 == 2) 
 						{
-							global.PlayerHP += global.Pocket[|7].heal;
-							ds_list_delete(global.Pocket, 7);
+							item_number = 7;
 						}
 					}
 				}
+				global.PlayerHP += global.Pocket[|item_number].heal;
 				if (c == 2)
 				{
 					c = 1;	
@@ -357,13 +352,38 @@ if (player_turn)
 					}
 				}
 				interaction_step = 2;
-				io_clear();
+				//io_clear();
 				//player_turn = false;
 			}
-			else if (keyboard_check_pressed( ord("Z") ) && interaction_step == 2)
+			else if (interaction_step == 2)
 			{
-				interaction_step = 1;
-				player_turn = false;
+				obj_Soul.image_alpha = 0;
+				if (!text_complete) 
+				{
+					text_index += typing_speed;
+				
+					if (text_index >= string_length(global.Pocket[|item_number].info)) 
+					{
+						text_index = string_length(global.Pocket[|item_number].info);
+						text_complete = true;
+					}
+					audio_sound_gain(snd_PapyrusDialogue, 1, 0);
+					audio_play_sound(snd_PapyrusDialogue, 1, false);
+				}
+				else
+				{
+					if (keyboard_check_pressed( ord("Z") ) )
+					{
+						ds_list_delete(global.Pocket, item_number);
+						obj_Soul.image_alpha = 1;
+						item_number = 0;
+						interaction_step = 1;
+						player_turn = false;
+						text_index = 0;
+						text_complete = false;
+						select = true;
+					}
+				}
 			}
 		}
 		
@@ -584,7 +604,11 @@ if (global.PlayerHP > global.PlayerMaxHP)
 {
 	global.PlayerHP = global.PlayerMaxHP;
 }
-	
 
-	
-	
+if (player_turn != last_turn && !player_turn)
+{
+	turn++;
+	show_debug_message("Actual turn: " + string(turn) );
+}
+
+last_turn = player_turn;

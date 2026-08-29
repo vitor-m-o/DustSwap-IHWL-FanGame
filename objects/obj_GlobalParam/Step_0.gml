@@ -3,6 +3,12 @@ if (keyboard_check_pressed(vk_pagedown) )
 {
 	room_goto_previous();
 }
+
+if (keyboard_check_pressed(vk_numpad7) ) 
+{
+	room_goto(rm_AttackEditor);
+}
+
 if (keyboard_check_pressed(vk_pageup) ) 
 {
 	room_goto_next();
@@ -10,7 +16,8 @@ if (keyboard_check_pressed(vk_pageup) )
 
 if (keyboard_check_pressed(vk_backspace) ) 
 {
-	global.Volume = 0;	
+	global.Volume = 0;
+	audio_master_gain(global.Volume);
 }
 
 if (keyboard_check_pressed(vk_f4) ) 

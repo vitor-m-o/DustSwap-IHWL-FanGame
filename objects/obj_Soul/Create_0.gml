@@ -1,17 +1,27 @@
-// Gamepad conection
-gamepad_id = -1;
-control = false;
-
-for (var i = 0; i < 12; i += 1;)
+enum STATE
 {
-    if (gamepad_is_connected(i))
-    {
-        gamepad_id = i;
-        gamepad_set_axis_deadzone(gamepad_id, 0.2);
-
-        break;
-    }
+    RED,
+    BLUE,
+    GREEN
 }
 
+state = STATE.RED;
 
-//window_set_fullscreen(true);
+velocity = 0;
+velocity_x = 0;
+velocity_y = 0;
+soul_gravity = 0.4;
+jump_force = -5;
+blue_floor = 0;
+// 0 - down
+// 1 - up
+// 2 - left
+// 3 - right
+
+bullet_floor = 0;
+touching_floor = false;
+
+Bullet_Board = true;
+
+soul_react = false;
+timer = false;

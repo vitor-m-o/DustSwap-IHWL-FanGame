@@ -1,6 +1,6 @@
 if (keyboard_check_pressed(vk_enter)) 
 {
-	room_goto(room_Fight);
+	room_goto(rm_CutsceneSans);
 	audio_stop_sound(snd_Rain);
 }
 
@@ -10,7 +10,7 @@ if (snow_intro)
 	obj_DialogueBox.dialogue_text = 
 	[
 		"* ...",
-		"* after all of this, you gotta find a place to rest.."
+		"* after all of this, you gotta find a place to rest."
 	];
 	obj_DialogueBox.typing_speed = 0.4;	
 	obj_DialogueBox.sprite_dialogue = asset_get_index(spr_None);
@@ -40,42 +40,54 @@ if (collision_fight) {
 		    obj_DialogueBox.dialogue_text = 
 			[
 				"* ...",
-				"* you made it.",
-				"* after so long, we finally meet again.",
-				"* ...",
-				"* y'now, he was the last person i suspected to do this.",
-				"* ...",
-				"* i change my mind.",
-				"* gimmie some space, wouldja?", // 8, now walk forward
-				"* what are-", //9
-				"* oh. ", //10
-				"* i get it now.", //11
-				"* you're the one.. ", //12
-				"* ...", //13
-				"* ahem", //14
-				"* Human!", //15
-				"* If you take one more step, i will have to take you to miss alphys myself!", //16
-				"* And I-", //17
-				"* ...", //18
-				"* Well.", //19
-				"* you give me no other choise.", //20
+				"* who's there?",
+				"* oh... it's you.",
+				"* hey kiddo, what are you doing here?",
+				"* it's raining outside and... well, you should be at your home.",
+				"* my bad, you don't have a house..",
+				"* dont worry, you can stay at mine.", // side
+				"* just wait here while i finish something.", // 8, now walk forward
+				"* i wont take-", //9
+				"* ..did you hear what i said?", //10
+				"* i really can't have you there.", //11
+				"* so please, just wait here for one moment.", //11
+				"* you sure can-", //12
+				"* ...i see.", //13
+				"* so you're it.", //14
+				" ", //15
 			];
 			obj_DialogueBox.typing_speed = 0.4;
-			if(obj_DialogueBox.current_line <= 12)
+			obj_DialogueBox.sound_dialogue = asset_get_index(snd_SansDialogue);
+			if(obj_DialogueBox.current_line < 3)
 			{		
 				obj_DialogueBox.sprite_dialogue = asset_get_index(spr_None);
 			}
-			else
+			if(obj_DialogueBox.current_line == 3)
 			{
-				obj_DialogueBox.sprite_dialogue = asset_get_index(spr_SansDialogue);
+				obj_DialogueBox.c = 2;
+				obj_DialogueBox.animate = false;
 				obj_DialogueBox.spr_scale = 2;
+				obj_DialogueBox.sprite_dialogue = asset_get_index(spr_SansDialogue);
 			}
-			obj_DialogueBox.sound_dialogue = asset_get_index(snd_SansDialogue);
-			
-			if(obj_DialogueBox.current_line == 7){
+			if(obj_DialogueBox.current_line == 4)
+			{
+				obj_DialogueBox.c = 3;
+			}
+			if(obj_DialogueBox.current_line == 5)
+			{
+				obj_DialogueBox.c = 4;
+			}
+			if(obj_DialogueBox.current_line == 6)
+			{
+				obj_DialogueBox.c = 2;
+			}
+			if(obj_DialogueBox.current_line == 7)
+			{
 				PapyrusIndexSnowdin = 21;
+				obj_DialogueBox.c = 2;
 			}
-			else if(obj_DialogueBox.current_line == 8){
+			if(obj_DialogueBox.current_line == 8)
+			{
 				PapyrusIndexSnowdin = 25;
 				obj_Chara.target_y = 105;
 				obj_Chara.target_x = obj_Chara.x;
@@ -86,9 +98,23 @@ if (collision_fight) {
 				{
 					obj_DialogueBox.skip = true;
 				}
+				obj_DialogueBox.c = 2;
 			}
-			else if(obj_DialogueBox.current_line == 16)
+			if(obj_DialogueBox.current_line == 9)
 			{
+				obj_DialogueBox.c = 5;
+			}
+			if(obj_DialogueBox.current_line == 10)
+			{
+				obj_DialogueBox.c = 3;
+			}
+			if(obj_DialogueBox.current_line == 11)
+			{
+				obj_DialogueBox.c = 2;
+			}
+			if(obj_DialogueBox.current_line == 12)
+			{
+				obj_DialogueBox.c = 2;
 				obj_Chara.target_y = 90;
 				obj_Chara.target_x = obj_Chara.x;
 				obj_Chara.auto_move = true;
@@ -98,13 +124,19 @@ if (collision_fight) {
 					obj_DialogueBox.skip = true;
 				}
 			}
-			
-			if(obj_DialogueBox.current_line >= 19)
+			if(obj_DialogueBox.current_line == 13)
 			{
-				if (keyboard_check_pressed( ord("Z") ))
-				{
-					obj_DialogueBox.ended_dialogue = true;
-				}
+				obj_DialogueBox.c = 3;
+			}
+			if(obj_DialogueBox.current_line == 14)
+			{
+				obj_DialogueBox.c = 6;
+			}
+			if(obj_DialogueBox.current_line == 15)
+			{
+				obj_DialogueBox.c = 6;
+				obj_DialogueBox.ended_dialogue = true;
+				obj_DialogueBox.visible_ui = false;
 			}
 		}
 		else
@@ -122,7 +154,7 @@ if (collision_fight) {
 			{
 				global.RainIntensity = 0;
 				audio_pause_all();
-				room_goto(room_Fight);
+				room_goto(rm_CutsceneSans);
 				instance_destroy();
 			}
 		}
@@ -135,6 +167,7 @@ if (collision_fight) {
 
 if (dialogue)
 {
+	audio_sound_gain(snd_Rain, 2.5, 0);
 	obj_Camera.camera_follow = false;
 	with (obj_Chara) 
 	{

@@ -14,6 +14,9 @@ max_hp = 1;
 hp = 1;
 damage_hit = false;
 
+item_number = 0;
+text_width = 500; 
+
 enemy_x = 0;
 enemy_y = 0;
 enemy_width = 0;
@@ -21,6 +24,11 @@ enemy_height = 0;
 
 // alarm debug thing
 second = 60;
+
+//ENEMY TURN VARIABLES
+attack_finished = false;
+turn = -1;
+last_turn = true;
 
 //animations 
 waiting_animation_slash = false;

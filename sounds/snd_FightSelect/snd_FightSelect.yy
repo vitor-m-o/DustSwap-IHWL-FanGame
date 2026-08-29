@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.1145579,
+  "duration":0.08879819,
   "exportDir":"",
   "name":"snd_FightSelect",
   "parent":{

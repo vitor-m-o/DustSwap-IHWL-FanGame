@@ -10,8 +10,8 @@
   "name":"obj_DialogueBox_fight",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FIGHT",
+    "path":"folders/Objects/FIGHT.yy",
   },
   "parentObjectId":null,
   "persistent":false,

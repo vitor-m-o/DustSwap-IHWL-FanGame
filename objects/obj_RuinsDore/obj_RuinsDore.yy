@@ -6,8 +6,8 @@
   "name":"obj_RuinsDore",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Ruins",
+    "path":"folders/Objects/Ruins.yy",
   },
   "parentObjectId":null,
   "persistent":false,

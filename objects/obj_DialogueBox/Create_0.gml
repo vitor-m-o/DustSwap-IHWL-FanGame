@@ -29,3 +29,6 @@ text_width = 400; // with dialogue sprite
 x_text = 180;
 
 skip = false;
+
+animate = true;
+visible_ui = true;

@@ -10,8 +10,8 @@
   "name":"obj_SansFight",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"FIGHT",
+    "path":"folders/Objects/FIGHT.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -31,10 +31,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_SansPlaceholder",
-    "path":"sprites/spr_SansPlaceholder/spr_SansPlaceholder.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

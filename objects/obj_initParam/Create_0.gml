@@ -1,4 +1,6 @@
 // Initial parameters necessary for game
+window_set_fullscreen(true);
+
 global.tempo_inicio = current_time;
 global.defense = 0;
 
@@ -10,6 +12,9 @@ global.PlayerHP = 35;
 global.PlayerMaxHP = 35;
 global.PlayerEXP = 0;
 global.PlayerLV = 2;
+
+//ATACK
+global.Damage = 1;
 
 global.PlayerAttack = 25;
 global.PlayerDefense = 0;
@@ -29,32 +34,44 @@ global.Chest  = ds_list_create();
 
 global.pie = {
     name: "Pie",
-    heal: 90
+    heal: 90,
+    info: "You just ate Asgore's stolen pie.",
+    effect: 0
 };
 
 global.hot_tea = {
     name: "Hot Tea",
-    heal: 5
+    heal: 5,
+    info: "You just drank a REALLY hot tea.",
+    effect: 0
 };
 
 global.ice = {
     name: "Ice",
-    heal: 20
+    heal: 20,
+    info: "You just ate a REALLY cold ice (somehow).",
+    effect: 0
 };
 
 global.candy = {
     name: "Candy",
-    heal: 15
+    heal: 15,
+    info: "You just ate a a given candy.",
+    effect: 0
 };
 
 global.taco = {
     name: "Taco",
-    heal: 35
+    heal: 35,
+    info: "You just ate a REALLY good taco.",
+    effect: 0
 };
 
 global.mustard = {
     name: "Mustard",
-    heal: 40
+    heal: 40,
+    info: "You just drank mustard (why?).",
+    effect: 0
 };
 
 ds_list_add(global.Pocket, global.pie);

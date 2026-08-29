@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.079637185,
+  "duration":0.052244898,
   "exportDir":"",
   "name":"snd_SansDialogue",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_SansDialogue.mp3",
+  "soundFile":"snd_SansDialogue.ogg",
   "volume":1.0,
 }
